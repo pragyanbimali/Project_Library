@@ -86,6 +86,8 @@ buttonNewBook.addEventListener("click", function() {
 bookDetailForm.addEventListener("submit", function(e) {
     e.preventDefault();
 
+
+
     const bookTitle = e.target.elements.bookTitle.value;
     const authorName = e.target.elements.bookAuthor.value;
     const totalPages = e.target.elements.bookPages.value;
@@ -95,6 +97,8 @@ bookDetailForm.addEventListener("submit", function(e) {
     } else {
         haveReadValue = 0;
     }
+
+
 
     const bookInstance = new Book (bookTitle, authorName, totalPages, haveReadValue);
 
@@ -129,3 +133,13 @@ clearLibrary.addEventListener("click", function() {
 
     bookList.splice(0, (bookList.length));
 }); 
+
+(function() {
+    const authorField = document.querySelector("#author")
+    console.log(authorField.value);
+
+    if (authorField.value == "") {
+        authorField.setCustomValidity("Author Name Cannot be Empty");
+    }
+})();
+
